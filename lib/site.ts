@@ -31,7 +31,7 @@ export const SITE = {
   whatsapp: "https://wa.me/996556301515",
   instagram: "https://www.instagram.com/murasbrand.kg",
   address: {
-    street: "М. Фрунзе 147",
+    street: "ул. Шоокум, 2",
     locality: "Бишкек",
     country: "KG",
   },

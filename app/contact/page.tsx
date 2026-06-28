@@ -213,7 +213,7 @@ export default function ContactPage() {
             </div>
             <div className="ct-card">
               <div className="ct-lbl">адрес студии</div>
-              <div className="ct-val">г. Бишкек, М. Фрунзе 147</div>
+              <div className="ct-val">г. Бишкек, ул. Шоокум, 2</div>
               <div className="mono small muted" style={{ marginTop: 6 }}>склад и производство в одном здании</div>
             </div>
             <div className="ct-card">
@@ -244,7 +244,7 @@ export default function ContactPage() {
                 <circle cx="200" cy="150" r="22" fill="none" stroke="var(--acid)" strokeWidth="1" opacity="0.5" />
                 <circle cx="200" cy="150" r="40" fill="none" stroke="var(--acid)" strokeWidth="1" opacity="0.25" />
                 <text x="220" y="145" fontFamily="JetBrains Mono" fontSize="10" fill="currentColor">MURAS</text>
-                <text x="220" y="160" fontFamily="JetBrains Mono" fontSize="9" fill="currentColor" opacity="0.6">М. Фрунзе 147</text>
+                <text x="220" y="160" fontFamily="JetBrains Mono" fontSize="9" fill="currentColor" opacity="0.6">ул. Шоокум, 2</text>
                 <text x="10" y="290" fontFamily="JetBrains Mono" fontSize="9" fill="currentColor" opacity="0.5">42°52&apos;29&quot;N 74°36&apos;15&quot;E</text>
                 <text x="390" y="20" fontFamily="JetBrains Mono" fontSize="9" fill="currentColor" opacity="0.5" textAnchor="end">BISHKEK · KG</text>
               </svg>

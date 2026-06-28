@@ -55,7 +55,7 @@ export default function Footer() {
               <a href="mailto:muras.brand@gmail.com">muras.brand@gmail.com</a>
             </div>
             <div style={{ marginBottom: 6 }} className="muted small">
-              г. Бишкек, М. Фрунзе 147
+              г. Бишкек, ул. Шоокум, 2
             </div>
           </div>
           <div>

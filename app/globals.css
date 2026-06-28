@@ -37,13 +37,15 @@
 }
 
 [data-theme="light"] {
-  --bg: #ede4fa;
-  --bg-2: #dbccf2;
-  --fg: #1a0838;
-  --muted: rgba(26, 8, 56, 0.72);
-  --card-bg: rgba(26, 8, 56, 0.04);
-  --card-border: rgba(26, 8, 56, 0.18);
-  --brand-hover: rgba(136, 29, 242, 0.14);
+  --bg: #f5f1ea;
+  --bg-2: #ece5d9;
+  --fg: #211a2b;
+  --muted: rgba(33, 26, 43, 0.6);
+  --card-bg: rgba(255, 252, 247, 0.66);
+  --card-border: rgba(33, 26, 43, 0.12);
+  --brand-hover: rgba(136, 29, 242, 0.09);
+  --line: rgba(33, 26, 43, 0.12);
+  --line-strong: rgba(33, 26, 43, 0.22);
 }
 
 [data-density="compact"] {
@@ -146,7 +148,7 @@ button {
 }
 .sect {
   /* vertical only — must not reset .wrap's horizontal padding to 0 */
-  padding-block: clamp(64px, 8vw, 120px);
+  padding-block: clamp(48px, 6vw, 92px);
   position: relative;
 }
 .grid {
@@ -213,9 +215,7 @@ button {
   height: 36px;
   object-fit: contain;
 }
-[data-theme="light"] .brand-logo {
-  filter: invert(1);
-}
+/* логотип всегда в своих фирменных цветах — без перекраски по теме */
 
 .nav {
   display: flex;
@@ -1590,4 +1590,80 @@ button {
     );
   background-size: 24px 24px;
   opacity: 0.08;
+}
+
+/* ── Ornament band ─────────────────────────────────────────────
+   Кыргызский орнамент со старого лендинга, встроенный как
+   декоративная лента-разделитель (не сплошной фон страницы). */
+.ornament-band {
+  position: relative;
+  width: 100%;
+  height: clamp(90px, 11vw, 150px);
+  margin: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.ornament-band__art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("/media/ornament.png") center / cover no-repeat;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 16%,
+    #000 84%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 16%,
+    #000 84%,
+    transparent
+  );
+}
+.ornament-band__veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(0deg, var(--bg), transparent 32%, transparent 68%, var(--bg)),
+    radial-gradient(120% 80% at 50% 50%, transparent 38%, var(--bg) 100%),
+    linear-gradient(
+      90deg,
+      var(--brand-hover),
+      transparent 28%,
+      transparent 72%,
+      var(--brand-hover)
+    );
+}
+/* Орнамент как фоновый акцент в футере (фейдит сверху, не сплошной) */
+.ftr {
+  position: relative;
+  overflow: hidden;
+}
+.ftr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: url("/media/ornament.png") center top / cover no-repeat;
+  opacity: 0.28;
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 35%, #000 100%);
+  mask-image: linear-gradient(180deg, transparent, #000 35%, #000 100%);
+  pointer-events: none;
+}
+.ftr .ftr-inner {
+  position: relative;
+  z-index: 1;
+}
+
+/* Орнамент (тёмный PNG) на светлой теме — гасим, чтобы не читался грязью */
+[data-theme="light"] .ornament-band__art {
+  opacity: 0.16;
+}
+[data-theme="light"] .ftr::before {
+  opacity: 0.1;
 }

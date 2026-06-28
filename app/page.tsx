@@ -141,6 +141,12 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ORNAMENT BAND — лента с кыргызским орнаментом со старого лендинга */}
+      <div className="ornament-band reveal" aria-hidden="true">
+        <div className="ornament-band__art" />
+        <div className="ornament-band__veil" />
+      </div>
+
       {/* BENTO / HIGHLIGHTS */}
       <section className="sect wrap">
         <div className="sect-hdr reveal">

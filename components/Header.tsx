@@ -2,7 +2,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useState } from "react";
 
 const items = [
   { href: "/", label: "Главная" },
@@ -12,26 +12,8 @@ const items = [
   { href: "/contact", label: "Контакты" },
 ];
 
-type Theme = "dark" | "light";
-
-// The active theme lives on <html data-theme> (set before paint by the inline
-// init script). Read it via an external store so hydration stays consistent.
-function subscribe(callback: () => void) {
-  window.addEventListener("themechange", callback);
-  return () => window.removeEventListener("themechange", callback);
-}
-function getSnapshot(): Theme {
-  return (
-    (document.documentElement.getAttribute("data-theme") as Theme) || "dark"
-  );
-}
-function getServerSnapshot(): Theme {
-  return "dark";
-}
-
 export default function Header() {
   const pathname = usePathname();
-  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [menuOpen, setMenuOpen] = useState(false);
 
   // Lock body scroll while the mobile menu is open (links close it on click).
@@ -41,17 +23,6 @@ export default function Header() {
       document.body.style.overflow = "";
     };
   }, [menuOpen]);
-
-  const toggleTheme = () => {
-    const next: Theme = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("v06:theme", next);
-    } catch {
-      /* ignore */
-    }
-    window.dispatchEvent(new Event("themechange"));
-  };
 
   return (
     <>
@@ -84,27 +55,6 @@ export default function Header() {
           ))}
         </nav>
         <div className="hdr-right">
-          <button
-            className="icn-btn"
-            onClick={toggleTheme}
-            title={`Тема: ${theme}`}
-          >
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              {theme === "light" ? (
-                <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4l1.4-1.4M17 7l1.4-1.4" />
-              ) : (
-                <path d="M20 15A8 8 0 019 4a8 8 0 1011 11z" />
-              )}
-              {theme === "light" && <circle cx="12" cy="12" r="4" />}
-            </svg>
-          </button>
           <Link className="btn btn-primary" href="/contact">
             Обсудить проект
             <svg

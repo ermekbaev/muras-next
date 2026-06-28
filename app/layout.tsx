@@ -1,8 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { SITE, SITE_URL, OG_IMAGE } from "@/lib/site";
+
+// Google tag (gtag.js) — перенесён со старого лендинга muras-brand.kg
+const GTAG_ID = "AW-17674491405";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -76,8 +80,9 @@ const jsonLd = {
   sameAs: [SITE.instagram, SITE.whatsapp],
 };
 
-// Apply the persisted theme before paint to avoid a flash of the wrong theme.
-const themeInit = `(function(){try{var t=localStorage.getItem('v06:theme')||'dark';if(t==='violet'||t==='ink')t='dark';document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`;
+// Тема временно зафиксирована тёмной (переключатель убран). Скрипт сбрасывает
+// возможное сохранённое значение "light" у вернувшихся посетителей.
+const themeInit = `document.documentElement.setAttribute('data-theme','dark');`;
 
 export default function RootLayout({
   children,
@@ -87,6 +92,7 @@ export default function RootLayout({
   return (
     <html
       lang="ru"
+      data-theme="dark"
       data-density="compact"
       data-card-style="glassy"
       suppressHydrationWarning
@@ -110,6 +116,16 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
       <body>
+        <Script
+          src={`https://www.googletagmanager.com/gtag/js?id=${GTAG_ID}`}
+          strategy="afterInteractive"
+        />
+        <Script id="gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${GTAG_ID}');`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
